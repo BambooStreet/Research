@@ -6,13 +6,13 @@ from collections.abc import AsyncIterator
 
 from sqlalchemy.orm import Session as DBSession
 
-from backend.db.models import Artifact, Message
-from backend.db.models import Session as SessionModel
-from backend.llm.client import StreamEvent, claude_client
-from backend.llm.tool_executor import execute_tool
-from backend.llm.tools import ALL_TOOLS
-from backend.pipeline.prompts import STAGE_PROMPTS
-from backend.pipeline.stages import Stage, detect_stage_transition
+from db.models import Artifact, Message
+from db.models import Session as SessionModel
+from llm.client import StreamEvent, claude_client
+from llm.tool_executor import execute_tool
+from llm.tools import ALL_TOOLS
+from pipeline.prompts import STAGE_PROMPTS
+from pipeline.stages import Stage, detect_stage_transition
 
 # Max messages to send to Claude (keep context manageable)
 MAX_HISTORY_MESSAGES = 40
@@ -85,7 +85,7 @@ def _clean_stage_markers(text: str) -> str:
 
 def _select_model(stage: str) -> str | None:
     """Select model based on stage. Returns None to use default."""
-    from backend.config import settings
+    from config import settings
 
     if stage in ("refinement", "validation"):
         return settings.model_deep

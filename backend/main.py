@@ -3,8 +3,8 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from backend.db.database import init_db
-from backend.routers import chat, sessions, upload
+from db.database import init_db
+from routers import chat, sessions, upload
 
 
 @asynccontextmanager

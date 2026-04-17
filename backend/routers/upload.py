@@ -7,11 +7,11 @@ from pathlib import Path
 from fastapi import APIRouter, Depends, HTTPException, UploadFile
 from sqlalchemy.orm import Session as DBSession
 
-from backend.config import settings
-from backend.db.database import get_db
-from backend.db.models import Paper
-from backend.schemas.api import UploadResponse
-from backend.search.paper_parser import extract_metadata
+from config import settings
+from db.database import get_db
+from db.models import Paper
+from schemas.api import UploadResponse
+from search.paper_parser import extract_metadata
 
 router = APIRouter(prefix="/api/upload", tags=["upload"])
 

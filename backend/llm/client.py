@@ -8,7 +8,7 @@ from typing import Any
 
 import anthropic
 
-from backend.config import settings
+from config import settings
 
 
 @dataclass

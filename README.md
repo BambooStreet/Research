@@ -44,7 +44,6 @@ Research/
 │   ├── search/              # 논문 검색 (ArXiv, Semantic Scholar, 캐싱)
 │   └── schemas/             # Pydantic 요청/응답 스키마
 │
-├── .env.example             # 환경 변수 템플릿
 └── .gitignore
 ```
 
@@ -52,17 +51,13 @@ Research/
 
 ### 사전 요구사항
 
-- Python 3.10+
+- Python 3.10+ (또는 [uv](https://docs.astral.sh/uv/))
 - Node.js 16+
 - Anthropic API Key
 
 ### 1. 환경 변수 설정
 
-```bash
-cp .env.example .env
-```
-
-`.env` 파일을 열어 다음 값을 설정합니다:
+`backend/.env` 파일을 생성하고 다음 값을 설정합니다:
 
 ```env
 ANTHROPIC_API_KEY=sk-ant-...    # 필수
@@ -71,12 +66,24 @@ S2_API_KEY=...                   # 선택 (Semantic Scholar, 설정 시 rate lim
 
 ### 2. Backend 실행
 
+**uv 사용 (권장)**
+
 ```bash
 cd backend
-python -m venv venv
+uv venv
+source .venv/bin/activate
+uv pip install -r requirements.txt
+uv run uvicorn main:app --reload --host localhost --port 8000
+```
+
+**venv + pip 사용**
+
+```bash
+cd backend
+python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
-uvicorn backend.main:app --reload --host localhost --port 8000
+uvicorn main:app --reload --host localhost --port 8000
 ```
 
 ### 3. Frontend 실행

@@ -5,8 +5,8 @@ import json
 import time
 from typing import Any
 
-from backend.search import arxiv_client, semantic_scholar
-from backend.search.rate_limit import get_limiter
+from search import arxiv_client, semantic_scholar
+from search.rate_limit import get_limiter
 
 # Simple in-memory cache: key -> (timestamp, data)
 _cache: dict[str, tuple[float, Any]] = {}

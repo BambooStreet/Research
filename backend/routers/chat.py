@@ -5,9 +5,9 @@ from fastapi import APIRouter, Depends
 from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session as DBSession
 
-from backend.db.database import get_db
-from backend.pipeline.orchestrator import orchestrate_chat
-from backend.schemas.api import ChatRequest
+from db.database import get_db
+from pipeline.orchestrator import orchestrate_chat
+from schemas.api import ChatRequest
 
 router = APIRouter(prefix="/api", tags=["chat"])
 

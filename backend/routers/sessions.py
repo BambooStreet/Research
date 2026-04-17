@@ -3,10 +3,10 @@ import json
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session as DBSession
 
-from backend.db.database import get_db
-from backend.db.models import Artifact, EvidenceItem, Message
-from backend.db.models import Session as SessionModel
-from backend.schemas.api import (
+from db.database import get_db
+from db.models import Artifact, EvidenceItem, Message
+from db.models import Session as SessionModel
+from schemas.api import (
     ArtifactOut,
     EvidenceItemOut,
     MessageOut,

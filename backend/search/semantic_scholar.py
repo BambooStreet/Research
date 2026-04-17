@@ -2,7 +2,7 @@
 
 import httpx
 
-from backend.config import settings
+from config import settings
 
 BASE_URL = "https://api.semanticscholar.org/graph/v1"
 DEFAULT_FIELDS = "title,abstract,year,citationCount,url,authors,venue,externalIds"

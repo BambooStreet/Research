@@ -1,8 +1,8 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
-from backend.config import settings
-from backend.db.models import Base
+from config import settings
+from db.models import Base
 
 
 def get_engine():

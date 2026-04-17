@@ -24,7 +24,7 @@ async def execute_tool(name: str, tool_input: dict) -> Any:
 
 def _get_executors() -> dict:
     """Lazy-load executor functions."""
-    from backend.search.paper_service import (
+    from search.paper_service import (
         expand_related_papers,
         get_paper_details,
         search_papers,
